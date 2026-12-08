@@ -1,0 +1,5 @@
+/* Local copies of the app's fonts (variable weight).
+   Files come from Google Fonts: fonts.google.com > Nunito and Baloo 2 > Get font > Download.
+   Put Nunito-VariableFont_wght.ttf and Baloo2-VariableFont_wght.ttf in this lib folder. */
+@font-face{font-family:"Nunito";font-style:normal;font-weight:200 1000;font-display:swap;src:url("Nunito-VariableFont_wght.ttf") format("truetype")}
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:400 800;font-display:swap;src:url("Baloo2-VariableFont_wght.ttf") format("truetype")}
