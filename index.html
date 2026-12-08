@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Baby's First Year</title>
-<meta name="description" content="Week-by-week movement and thinking play for a baby's first year, with daily ticks, a milestone log and notes.">
-<meta name="theme-color" content="#2b2140">
+<meta name="description" content="Picture-book guide to a baby's first year: illustrated exercises week by week, how often to do them, milestones and notes.">
+<meta name="theme-color" content="#1a1329">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -13,12 +13,12 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Baby Year">
-<link rel="stylesheet" href="lib/nunito.css">
+<link rel="stylesheet" href="lib/fonts.css">
 <script>
-/* Font: use the copy in lib/ if it is there, otherwise fall back to Google Fonts (CDN). */
-fetch("lib/Nunito-VariableFont_wght.ttf",{method:"HEAD"}).then(function(r){if(!r.ok)throw 0}).catch(function(){
+/* Fonts: use the copies in lib/ if they are there, otherwise fall back to Google Fonts (CDN). */
+Promise.all(["lib/Nunito-VariableFont_wght.ttf","lib/Baloo2-VariableFont_wght.ttf"].map(function(u){return fetch(u,{method:"HEAD"}).then(function(r){if(!r.ok)throw 0})})).catch(function(){
   var l=document.createElement("link");l.rel="stylesheet";
-  l.href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap";
+  l.href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap";
   document.head.appendChild(l);
 });
 </script>
@@ -28,202 +28,113 @@ fetch("lib/Nunito-VariableFont_wght.ttf",{method:"HEAD"}).then(function(r){if(!r
 [hidden]{display:none!important}
 img{max-width:100%}
 
-/* VOICE everyday, tender but practical
-   IDEA a baby record book: a year of weeks you colour in as you go
-   PICTURE the 52-week ribbon, each week a cell filling with the days' ticks (coral = movement, aqua = thinking)
-   COLOUR night-plum band, white ground, coral + aqua working colours, marigold accent for milestones
-   TYPE Nunito 900 display + Nunito text
-   LAYOUT laptop: title + stats over the full-width ribbon, tabs, then two activity cards side by side; phone: ribbon 4x13 small cells, cards stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16121f);--ink:light-dark(#231b33,#f1ecf7);--soft:light-dark(#6c6380,#b3aac4);--line:light-dark(#e7e2ee,#2f2840);--panel:light-dark(#faf8fc,#1e1929);--band:light-dark(#2b2140,#0f0c16);--bandink:#f6f1ff;--cell:light-dark(#3b2f55,#241d33);--p:#ff6b57;--c:#2fbfae;--m:#ffc23c}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* VOICE everyday, warm storybook
+   IDEA a picture book: one big illustrated page at a time, turned with arrows
+   PICTURE the exercise drawing filling the top of the screen on a moon-shaped light disc
+   COLOUR deep plum page, marigold accent, coral movement, aqua thinking
+   TYPE Baloo 2 800 for titles + Nunito
+   LAYOUT laptop: picture left, words right; phone: picture top, words below, week arrows pinned at the bottom */
+:root{color-scheme:dark;--bg:#241b38;--deep:#1a1329;--ink:#f7f2ff;--soft:#c7bce0;--line:rgba(255,255,255,.14);--disc:#fff5e6;--p:#ff7a5c;--c:#2fd1bd;--m:#ffc23c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 .gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--band);color:var(--bandink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:28px}
-.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:22px}
-h1{font-weight:900;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0}
-.sub{color:#cfc4e6;margin:6px 0 0;font-size:16px}
-.stats{display:flex;gap:24px;flex-wrap:wrap}
-.stat b{display:block;font-size:28px;font-weight:900;line-height:1}
-.stat span{font-size:13px;color:#cfc4e6}
-.ribbon{display:grid;grid-template-columns:auto repeat(13,minmax(0,1fr));gap:6px;align-items:center}
-.rl{font-size:13px;color:#cfc4e6;padding-right:6px;white-space:nowrap}
-.cell{position:relative;aspect-ratio:1;border:0;border-radius:8px;background:var(--cell);cursor:pointer;overflow:hidden;padding:0;color:#fff;font:800 13px Nunito,sans-serif}
-.cell i{position:absolute;left:0;bottom:0;width:50%;background:var(--p)}
-.cell i+i{left:50%;background:var(--c)}
-.cell span{position:relative;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.cell.sel{outline:2px solid #fff;outline-offset:2px}
-.cell.win{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--m) 55%,transparent)}
-.cell.now{box-shadow:inset 0 0 0 3px var(--m);background:color-mix(in srgb,var(--m) 30%,var(--cell))}
-.cell.now span::after{content:"Now";display:block;font-size:10px;color:var(--m);text-shadow:none}
-.cell.past span{opacity:.75}
-.born{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;background:rgba(255,255,255,.07);border-radius:14px;padding:14px 16px;margin-bottom:18px}
-.born label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#cfc4e6;font-weight:700}
-.born input,.born select{font:16px Nunito,sans-serif;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:#1b1528;color:#fff;padding:8px 10px;min-height:44px;color-scheme:dark}
-.born .age{flex:1 1 220px;min-width:0}
-.born .age b{display:block;font-size:20px;font-weight:900;color:var(--m);line-height:1.2}
-.born .age span{font-size:14px;color:#e6defa}
-.btnm{border:0;background:var(--m);color:#231b33;font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
-.badge{display:inline-block;background:var(--m);color:#231b33;font-weight:800;font-size:13px;border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:3px}
-.day.today{border-color:var(--m);color:var(--ink)}
-.cell.note::after{content:"";position:absolute;top:5px;right:5px;width:6px;height:6px;border-radius:50%;background:var(--m);z-index:2}
-.key{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#cfc4e6;margin-top:14px}
-.key em{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
-.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:5}
-.tabs button{border:0;background:none;color:var(--soft);font:800 15px Nunito,sans-serif;padding:14px 14px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;min-height:44px}
-.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--m)}
-main{padding-block:24px 64px}
-.wk{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.wk h2{font-size:clamp(26px,3.4vw,34px);font-weight:900;margin:0;letter-spacing:-.02em;line-height:1.1}
-.wk p{margin:2px 0 0;color:var(--soft)}
-.nav{display:flex;gap:8px}
-.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
-.btn:hover{border-color:var(--soft)}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.card{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--panel);display:flex;flex-direction:column;gap:10px}
-.card h3{margin:0;font-size:13px;font-weight:800;color:var(--soft)}
-.card h3 em{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
-.focus{font-size:22px;font-weight:900;line-height:1.2;margin:0}
-.card p{margin:0}
-.why{color:var(--soft);font-size:15px}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:8px}
-.day{font-size:15px!important;border:2px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;cursor:pointer;font:800 13px Nunito,sans-serif;color:var(--soft)}
-.day[aria-pressed=true]{color:#fff;border-color:transparent}
-.pc .day[aria-pressed=true]{background:var(--p)}
-.cc .day[aria-pressed=true]{background:var(--c)}
-.dl{font-size:13px;color:var(--soft)}
-label.nl{display:block;font-weight:800;margin:22px 0 6px}
-textarea,input{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
-textarea{min-height:96px;resize:vertical}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--deep);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hb{display:flex;gap:8px;flex-wrap:wrap}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;letter-spacing:-.01em;margin:0;line-height:1.05}
+h1{font-size:clamp(28px,4vw,38px)}
+.pill{border:1px solid var(--line);background:none;color:var(--soft);font:700 14px Nunito,sans-serif;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.pill.on{border-color:var(--m);color:var(--m)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:14px;background:rgba(255,255,255,.06);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;color:var(--soft);font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 4px;min-height:44px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--m);color:#241b38}
+.status{font-size:13px;color:var(--soft);margin-top:8px;min-height:1.2em}
+main{padding-block:22px 120px}
+.pick h2{font-size:30px}
+.pick p{color:var(--soft);margin:4px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.wk{border:1px solid var(--line);background:rgba(255,255,255,.05);border-radius:18px;padding:10px 10px 12px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;position:relative}
+.wk .d{background:var(--disc);border-radius:12px;height:84px}
+.wk .d svg{width:100%;height:100%}
+.wk b{display:block;font-family:"Baloo 2",sans-serif;font-size:20px;margin-top:6px}
+.wk small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.wk.now{border:2px solid var(--m)}
+.wk.now::after{content:"Now";position:absolute;top:16px;right:16px;background:var(--m);color:#241b38;font-weight:900;font-size:12px;border-radius:6px;padding:1px 8px}
+.tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+.tabs button{border:2px solid var(--line);background:none;color:var(--ink);font:800 15px Nunito,sans-serif;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--m);background:rgba(255,194,60,.14)}
+.page{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.disc{background:var(--disc);border-radius:40% 40% 28px 28px;aspect-ratio:16/11}
+.disc svg{width:100%;height:100%}
+.kind{font-weight:900;font-size:14px;color:var(--p)}
+.kind.c{color:var(--c)}
+.page h3{font-size:clamp(30px,4vw,40px);margin:4px 0 14px}
+.often{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.06)}
+.often b{font-family:"Baloo 2",sans-serif;font-size:26px;line-height:1}
+.often span{color:var(--soft);font-size:14px;display:block}
+.dots{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dots button{width:30px;height:30px;border-radius:50%;border:2px solid var(--m);background:none;cursor:pointer;padding:0}
+.dots button[aria-pressed=true]{background:var(--m)}
+.dots em{font-style:normal;font-size:13px;color:var(--soft);margin-left:4px}
+.page p{margin:0 0 10px;font-size:17px}
+.why{color:var(--soft);font-size:15px!important}
+.mrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.m{background:rgba(255,255,255,.06);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.m.seen{outline:2px solid var(--m)}
+.m .d{background:var(--disc);height:110px}
+.m .d svg{width:100%;height:100%}
+.m p{margin:0;padding:10px 14px 6px;font-weight:700;flex:1}
+.m .seenrow{display:flex;gap:8px;align-items:center;padding:0 14px 14px;flex-wrap:wrap}
+.m label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:800;cursor:pointer;min-height:36px}
+.m input[type=checkbox]{width:22px;height:22px;accent-color:var(--m)}
+.m input[type=date]{font:14px Nunito,sans-serif;border-radius:8px;border:1px solid var(--line);background:var(--deep);color:var(--ink);padding:4px 6px;color-scheme:dark}
+textarea,.log input{font:16px Nunito,sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;color-scheme:dark}
+textarea{min-height:160px;resize:vertical}
 .msg{font-size:13px;color:var(--soft);margin-top:6px;min-height:1.2em}
-.mlist{display:grid;gap:14px}
-.mw{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel)}
-.mw.now{border-color:var(--m);box-shadow:0 0 0 2px color-mix(in srgb,var(--m) 40%,transparent)}
-.mw h3{margin:0 0 8px;font-size:18px;font-weight:900;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.mw h3 small{font-size:13px;color:var(--soft);font-weight:600}
-.mi{display:grid;grid-template-columns:auto minmax(0,1fr) 10.5em;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
-.mi input[type=checkbox]{width:22px;height:22px;accent-color:var(--m)}
-.mi input[type=date]{padding:6px 8px;font-size:15px}
-.tag{font-size:12px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:6px;color:#231b33}
-.tM{background:var(--p)}.tC{background:var(--c)}.tT{background:var(--m)}
-.mbar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:6px 0 18px}
-.mbar i{display:block;height:100%;background:var(--m)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--deep);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.arr{width:58px;height:58px;border-radius:50%;border:0;background:var(--m);color:#241b38;font:900 28px Nunito,sans-serif;cursor:pointer}
+.arr:disabled{opacity:.3}
+.lbl{text-align:center}
+.lbl b{font-family:"Baloo 2",sans-serif;font-size:24px;display:block;line-height:1}
+.lbl button{border:0;background:none;color:var(--soft);font:700 14px Nunito,sans-serif;cursor:pointer;padding:4px;min-height:32px}
+dialog{border:0;border-radius:20px;background:#fff;color:#241b38;padding:22px;max-width:360px;width:calc(100% - 32px)}
+dialog label{display:flex;flex-direction:column;font-weight:800;font-size:14px;gap:4px;margin-bottom:12px}
+dialog input,dialog select{font:16px Nunito,sans-serif;border:1px solid #ddd;border-radius:10px;padding:9px;min-height:44px}
+dialog .row{display:flex;gap:8px;justify-content:flex-end}
+dialog button{border:0;background:#241b38;color:#fff;font:800 15px Nunito,sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+dialog button.ghost{background:#eee;color:#241b38}
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{background:rgba(255,255,255,.06);border-radius:18px;padding:16px 18px}
+.box h3{font-size:22px;margin-bottom:8px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:13px;color:var(--soft)}
-td input{padding:6px 8px;font-size:15px}
-.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.guide section{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.guide h3{margin:0 0 8px;font-size:20px;font-weight:900}
-.guide ul{margin:0;padding-left:20px}
-.guide li{margin:4px 0}
-details{border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin-top:18px}
-summary{font-weight:900;cursor:pointer}
+td input{padding:6px 8px!important;font-size:15px!important}
+details{background:rgba(255,255,255,.06);border-radius:18px;padding:14px 18px;margin-top:16px}
+summary{font-weight:800;cursor:pointer}
 a{color:var(--c)}
-.status{font-size:13px;color:#cfc4e6;margin-top:10px;min-height:1.2em}
-@media(max-width:760px){.cards,.guide{grid-template-columns:minmax(0,1fr)}.ribbon{gap:3px}.cell{border-radius:5px;font-size:10px}.rl{font-size:11px;padding-right:2px}.cell.now span::after{display:none}}
-@media(max-width:600px){.mi{grid-template-columns:auto minmax(0,1fr)}.mi input[type=date]{grid-column:2}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;align-items:center}.stack td::before{content:attr(data-l);font-size:13px;color:var(--soft);white-space:nowrap}.stack td input{max-width:60%}}
-@media(prefers-reduced-motion:no-preference){.cell i{transition:height .3s}}
+.notes .n{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.notes .n b{font-family:"Baloo 2",sans-serif;font-size:18px}
+.notes .n p{margin:4px 0 0;white-space:pre-wrap}
+@media(max-width:760px){.page,.guide{grid-template-columns:minmax(0,1fr);gap:16px}.seg button{font-size:14px}}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tabs button{padding:8px 2px;font-size:14px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;align-items:center}.stack td::before{content:attr(data-l);font-size:13px;color:var(--soft);white-space:nowrap}.stack td input{max-width:62%}}
 </style>
 </head>
 <body>
-<header class="top gut"><div class="wrap">
-  <div class="head">
-    <div><h1>Baby's First Year</h1><p class="sub">Daily movement and thinking play, week by week, from birth to 12 months.</p></div>
-    <div class="stats">
-      <div class="stat"><b id="sDays">0</b><span>activity days ticked</span></div>
-      <div class="stat"><b id="sMs">0</b><span>milestones logged</span></div>
-      <div class="stat"><b id="sWk">–</b><span>week now</span></div>
-    </div>
-  </div>
-  <form class="born" id="bornF">
-    <label for="bDate">Date of birth<input type="date" id="bDate"></label>
-    <label for="bEarly">Weeks born early<select id="bEarly"></select></label>
-    <div class="age" id="bAge"><b>Add your baby's birth date</b><span>The app will highlight the week to be doing now.</span></div>
-    <button type="button" class="btnm" id="toNow" hidden>Go to this week</button>
-  </form>
-  <div class="ribbon" id="ribbon" aria-label="52 weeks"></div>
-  <div class="key"><span><em style="background:var(--p)"></em>Physical days ticked</span><span><em style="background:var(--c)"></em>Cognitive days ticked</span><span><em style="background:var(--m);border-radius:50%"></em>Has a note</span><span><em style="box-shadow:inset 0 0 0 2px var(--m)"></em>Now, and this milestone window</span></div>
+<header class="gut"><div class="wrap">
+  <div class="top"><h1>Baby's First Year</h1><div class="hb"><button class="pill" id="bornBtn">Set birth date</button><button class="pill" id="guideBtn">Guide and log</button></div></div>
+  <div class="seg" id="seg"></div>
   <div class="status" id="status"></div>
 </div></header>
-
-<nav class="tabs gut" role="tablist">
-  <button role="tab" data-t="week" aria-selected="true">This week</button>
-  <button role="tab" data-t="ms" aria-selected="false">Milestones</button>
-  <button role="tab" data-t="notes" aria-selected="false">Notes and checks</button>
-  <button role="tab" data-t="guide" aria-selected="false">Guide</button>
-</nav>
-
-<main class="gut"><div class="wrap">
-  <section id="v-week">
-    <div class="wk"><div><h2 id="wTitle">Week 1</h2><p id="wSub"></p></div>
-      <div class="nav"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div></div>
-    <div class="cards">
-      <article class="card pc"><h3><em style="background:var(--p)"></em>Physical</h3><p class="focus" id="pF"></p><p id="pA"></p><p class="why" id="pW"></p><div class="dl">Tick each day you did it (days 1 to 7)</div><div class="days" id="pD"></div></article>
-      <article class="card cc"><h3><em style="background:var(--c)"></em>Cognitive</h3><p class="focus" id="cF"></p><p id="cA"></p><p class="why" id="cW"></p><div class="dl">Tick each day you did it (days 1 to 7)</div><div class="days" id="cD"></div></article>
-    </div>
-    <label class="nl" for="wNote">Notes for this week</label>
-    <textarea id="wNote" placeholder="First times, favourite games, anything to ask the nurse"></textarea>
-    <div class="msg" id="wMsg"></div>
-  </section>
-
-  <section id="v-ms" hidden>
-    <div class="wk"><div><h2>Milestone log</h2><p>Tick a skill when you see it and record the date. Windows are typical, not deadlines.</p></div></div>
-    <div class="mbar"><i id="mBar" style="width:0"></i></div>
-    <div class="mlist" id="mList"></div>
-  </section>
-
-  <section id="v-notes" hidden>
-    <div class="wk"><div><h2>Health check log</h2><p>NSW Blue Book schedule; some states add a 4-month check.</p></div></div>
-    <div class="scroll"><table class="stack" id="chk"><thead><tr><th>Check</th><th>Date</th><th>Weight</th><th>Length</th><th>Head</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
-    <div class="msg" id="cMsg"></div>
-    <h2 style="font-size:26px;font-weight:900;margin:28px 0 8px">All weekly notes</h2>
-    <div id="allNotes"></div>
-  </section>
-
-  <section id="v-guide" hidden>
-    <div class="guide">
-      <section><h3>Daily targets (Australia)</h3><ul>
-        <li>Tummy time: at least 30 minutes a day, spread out, until crawling</li>
-        <li>Active floor play several times a day; more is better</li>
-        <li>No more than 1 hour at a time in a pram, car seat or high chair</li>
-        <li>No screens</li>
-        <li>Sleep: 14 to 17 hours (0 to 3 months), 12 to 16 hours (4 to 11 months)</li></ul></section>
-      <section><h3>Safety on every page</h3><ul>
-        <li>Back to sleep, tummy to play, always supervised</li>
-        <li>Clear the floor of small objects, cords and tip-over risks</li>
-        <li>Stop when your baby turns away, arches, fusses or yawns</li>
-        <li>Support head and neck until head control is firm (about 4 months)</li></ul></section>
-      <section><h3>Reading the weeks</h3><ul>
-        <li>Weeks are a guide; milestone evidence is in months and ranges are wide</li>
-        <li>Born before 37 weeks? Use corrected age until about 2 years</li>
-        <li>Match activities to what your baby can do today</li>
-        <li>Repetition beats variety; every activity is a serve-and-return moment</li></ul></section>
-      <section><h3>Talk to your GP or nurse if your baby</h3><ul>
-        <li>Loses a skill they used to have</li>
-        <li>Doesn't react to loud sounds, or turn to voices by about 4 months</li>
-        <li>Doesn't follow faces by about 3 months, or isn't smiling at people</li>
-        <li>Is very stiff or floppy, or fists stay tight after 3 months</li>
-        <li>Uses one side much more, or prefers one hand before 12 months</li>
-        <li>Isn't sitting alone by about 9 months</li>
-        <li>Isn't babbling, responding to name or gesturing by 9 to 12 months</li>
-        <li>Isn't pulling to stand or moving about in any way by 12 months</li></ul></section>
-    </div>
-    <details><summary>CDC checkpoints (75% of babies do these by this age)</summary><div class="scroll"><table class="stack"><thead><tr><th>Age</th><th>Movement</th><th>Communication and social</th><th>Thinking</th></tr></thead><tbody id="cdc"></tbody></table></div></details>
-    <details><summary>Sources</summary><ul>
-      <li><a href="https://www.health.gov.au/topics/physical-activity-and-exercise/physical-activity-and-exercise-guidelines-for-all-australians/for-infants-toddlers-and-preschoolers-birth-to-5-years">Australian 24-hour movement guidelines</a></li>
-      <li><a href="https://rednose.org.au/safe-sleep-and-safer-pregnancy/pregnancy-to-birth/six-safe-sleep-recommendations/">Red Nose safe sleep</a></li>
-      <li><a href="https://raisingchildren.net.au/newborns/play-learning/play-ideas/tummy-time">Raising Children Network: tummy time</a></li>
-      <li><a href="https://www.allergy.org.au/patients/allergy-prevention/ascia-how-to-introduce-solid-foods-to-babies">ASCIA: introducing solids</a></li>
-      <li><a href="https://www.cdc.gov/act-early/milestones/index.html">CDC milestone checklists</a></li>
-      <li><a href="https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/motor-development-milestones/who-motor-development-study-windows-of-achievement-for-six-gross-motor-development-milestones.pdf?sfvrsn=3425c1dc_0">WHO Motor Development Study, 2006</a></li>
-      <li><a href="https://developingchild.harvard.edu/science/key-concepts/serve-and-return/">Harvard: serve and return</a></li>
-      <li>Help: your GP, child and family health nurse, Pregnancy Birth and Baby 1800 882 436, emergency 000</li></ul></details>
-  </section>
-</div></main>
+<main class="gut"><div class="wrap" id="app"></div></main>
+<div class="bar gut" id="bar" hidden><div class="wrap"><button class="arr" id="pv" aria-label="Previous week">‹</button><div class="lbl"><b id="lbl"></b><button id="allW">All weeks</button></div><button class="arr" id="nx" aria-label="Next week">›</button></div></div>
+<dialog id="dlg"><form method="dialog"><label for="bd">Date of birth<input type="date" id="bd"></label><label for="be">Weeks born early<select id="be"></select></label><div class="row"><button value="cancel" class="ghost">Cancel</button><button value="ok">Save</button></div></form></dialog>
 
 <script>
 {
@@ -346,126 +257,220 @@ const MS=[
 ["40–43",40,43,["M:Pulls to stand","M:Early thumb-finger grasp","C:Waves bye-bye","T:Copies clapping"]],
 ["44–47",44,47,["M:Cruises along furniture","M:Squats and stands back up","C:Understands 'no'","C:Plays pat-a-cake","T:Puts objects in a container"]],
 ["48–52",48,52,["M:Stands alone briefly","M:First steps","M:Neat pincer grasp","C:Says 'mama' or 'dada' for a parent","C:Points to show you things","T:Simple pretend (drinks from a cup)"]]];
+// How often + illustration for each week's physical (PF) and cognitive (CF) exercise
+const PF=[
+["2–3× a day","1–2 min","chest"],["3× a day","2–3 min","chest"],["3–4× a day","2–3 min","tummy"],["4× a day","3–4 min","tummy"],
+["3× a day","2–3 min","back"],["4–5× a day","4–5 min","held"],["3× a day","2–3 min","hands"],["5× a day","5 min","tummy"],
+["6× a day","5 min (30+ min total)","gym"],["2× a day","5–10 min","back"],["3× a day","2–3 min each side","side"],["2× a day","3–4 rolls each side","roll"],
+["3× a day","2–3 min","held"],["2–3× a day","5 min","gym"],["4–6× a day","5 min","tummy"],["3× a day","3–5 min","back"],
+["2× a day","3–4 rolls each side","roll"],["4× a day","3–5 min","tummy"],["2–3× a day","3–5 min","sit"],["2× a day","3–4 rolls each side","roll"],
+["3× a day","1–2 min","bounce"],["3× a day","3–5 min","tummy"],["3× a day","2–3 min","tripod"],["2–3× a day","5 min","sit"],
+["3× a day","10 min","roll"],["2–3× a day","at meals","food"],["3× a day","5 min","sit"],["2× a day","2–3 min","sit"],
+["3× a day","5 min","tummy"],["3× a day","2–3 min","knees"],["2–3× a day","at meals","food"],["2× a day","3–4 each side","sit"],
+["3× a day","10 min","crawl"],["2–3× a day","5 min","sit"],["3× a day","5 min","kneel"],["4× a day","1–2 min","stand"],
+["2–3× a day","at meals","food"],["2× a day","5–10 min","crawl"],["Daily","30+ min free play","crawl"],["3× a day","5 min","stand"],
+["3× a day","5–8 squats","stand"],["3× a day","5 min","stand"],["Daily","20+ min","stand"],["2× a day","5 min","sit"],
+["2× a day","3–4 climbs","crawl"],["3–4× a day","5–10 min","walk"],["3× a day","2–3 min","walk"],["2–3× a day","at meals","cup"],
+["3× a day","a few tries","stand"],["3× a day","5 min","walk"],["2× a day","5 min","sit"],["Daily","30–60 min outdoors","walk"]];
+const CF=[
+["Several times a day","3–5 min","face"],["Every change and feed","talk throughout","talk"],["3× a day","1–2 min","card"],["3× a day","1–2 songs","sing"],
+["3× a day","2–3 min","face"],["4× a day","2–3 min","face"],["3–4× a day","3–5 min","talk"],["3–4× a day","3–5 min","talk"],
+["1–2× a day","5 min","book"],["2× a day","5 min, supervised","gym"],["3× a day","2–3 min","toy"],["2–3× a day","during tummy time","mirror"],
+["3–4× a day","2–3 min","face"],["3–4× a day","2–3 min","face"],["2–3× a day","5–10 min","toy"],["All day","whenever they look","talk"],
+["3–4× a day","3–5 min","talk"],["2–3× a day","5–10 min","toy"],["1–2× a day","5–10 min","book"],["3× a day","3–5 tries","peek"],
+["2× a day","3–5 min","mirror"],["2–3× a day","at meals","food"],["3× a day","2–3 songs","sing"],["3× a day","5 tries","toy"],
+["1× a day","bath time","bath"],["2–3× a day","at meals","food"],["5× a day","a few calls","talk"],["3× a day","3–5 min","peek"],
+["3× a day","3–5 hides","peek"],["3–4× a day","3–5 min","talk"],["All day","each lift and goodbye","talk"],["2–3× a day","short goodbyes","talk"],
+["2× a day","5–10 min","toy"],["2× a day","5–10 min","toy"],["3× a day","2–3 min","face"],["All day","as new things happen","face"],
+["2× a day","5–10 min","book"],["Daily","bath, meals and bed","talk"],["When visitors come","10 min warm-up","talk"],["3× a day","2–3 songs","sing"],
+["4–5× a day","a few asks","talk"],["3× a day","3–5 hides","peek"],["1× a day","5 min with photos","book"],["As needed","calm and short","talk"],
+["All day","each time they point","talk"],["2× a day","5–10 min","toy"],["2× a day","5 min","cup"],["2× a day","5 min","toy"],
+["1–2× a day","on walks","walk"],["2× a day","5–10 min","book"],["3–4× a day","small jobs","toy"],["Daily","favourite routine","sing"]];
+const BR=[{n:"0–3 months",a:1,b:13,pose:"tummy",t:"Head control"},{n:"3–6 months",a:14,b:26,pose:"sit",t:"Reaching, rolling, sitting"},{n:"6–9 months",a:27,b:39,pose:"crawl",t:"Sitting alone and crawling"},{n:"9–12 months",a:40,b:52,pose:"walk",t:"Pulling up and first steps"}];
+function msPose(t){t=t.toLowerCase();
+  if(/roll/.test(t))return"roll";if(/sit/.test(t))return"sit";if(/crawl|hands and knees/.test(t))return"crawl";
+  if(/step/.test(t))return"walk";if(/stand|pull|cruise|squat/.test(t))return"stand";if(/head|forearm|straight arms/.test(t))return"tummy";
+  if(/hidden|peekaboo|dropped/.test(t))return"peek";if(/cup|pretend/.test(t))return"cup";if(/mirror/.test(t))return"mirror";
+  if(/grasp|toy|rake|bang|container|hands|hand to hand|swipe|reflex|clap/.test(t))return"hands";
+  if(/name|voice|wave|point|arms|'no'|stranger|leave|people|pat-a-cake|mama|calms/.test(t))return"talk";return"face"}
+const times=f=>{const m=f.match(/(\d+)(?:–(\d+))?×/);return m?+(m[2]||m[1]):0};
+const ageLabel=w=>{const mo=Math.floor((w-1)/4.345);return mo<1?"Newborn":"About "+mo+(mo===1?" month":" months")};
+const brOf=w=>BR.findIndex(b=>w>=b.a&&w<=b.b);
+const msOf=w=>MS.find(x=>w>=x[1]&&w<=x[2]);
+function babyAge(born,early){if(!born)return null;const t=new Date(),today=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),bd=Date.parse(born+"T00:00:00Z");if(isNaN(bd))return null;
+  const d=Math.floor((today-bd)/864e5)-(+early||0)*7;return{d,wk:d<0?0:Math.floor(d/7)+1,day:d<0?0:d%7+1}}
+
+// ---------- Illustrations: one drawn scene per pose ----------
+function art(pose,K){
+  K=Object.assign({skin:"#f3c6a5",hair:"#5a3b2e",suit:"#ff7a5c",suit2:"#ffd166",mat:"#e9e2f3",adult:"#4b3f72",askin:"#d9a07c",prop:"#2fbfae",prop2:"#ffc23c",ink:"#2b2140",bg:"transparent"},K||{});
+  const L=(x1,y1,x2,y2,c,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const O=(x,y,r,c,ex="")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${ex}/>`;
+  const E=(x,y,rx,ry,c,ex="")=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" ${ex}/>`;
+  const head=(x,y,r,f=1)=>O(x-f*r*.18,y+r*.08,r*.24,K.skin)+O(x,y,r,K.skin)+`<path d="M${x-r*.55} ${y-r*.7} Q${x} ${y-r*1.25} ${x+r*.55} ${y-r*.72} Q${x} ${y-r*.95} ${x-r*.55} ${y-r*.7}Z" fill="${K.hair}"/>`+O(x+f*r*.4,y-r*.05,Math.max(2,r*.09),K.ink)+O(x+f*r*.5,y+r*.32,r*.17,"#f08f7f",'opacity=".45"')+`<path d="M${x+f*r*.18} ${y+r*.42} q${f*r*.14} ${r*.12} ${f*r*.28} 0" stroke="${K.ink}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  const floor=()=>E(160,170,128,9,K.ink,'opacity=".08"')+`<rect x="34" y="158" width="252" height="12" rx="6" fill="${K.mat}"/>`;
+  const rattle=(x,y)=>L(x,y,x+16,y-20,K.prop,7)+O(x+22,y-28,13,K.prop2)+O(x+18,y-31,3,"#fff",'opacity=".7"');
+  const couch=()=>`<rect x="196" y="96" width="104" height="66" rx="14" fill="${K.adult}" opacity=".9"/><rect x="196" y="84" width="104" height="26" rx="12" fill="${K.adult}"/>`+L(214,162,214,170,K.ink,6)+L(284,162,284,170,K.ink,6);
+  const adultHead=(x,y,r,f=1)=>O(x,y,r,K.askin)+`<path d="M${x-r} ${y-r*.1} Q${x-r*.9} ${y-r*1.25} ${x+r*.1} ${y-r*1.05} Q${x+r*1.05} ${y-r*.9} ${x+r} ${y-r*.15} Q${x+r*.3} ${y-r*.75} ${x-r} ${y-r*.1}Z" fill="${K.hair}"/>`+O(x+f*r*.42,y+r*.02,3.2,K.ink)+`<path d="M${x+f*r*.2} ${y+r*.45} q${f*r*.2} ${r*.18} ${f*r*.4} 0" stroke="${K.ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const S={
+  tummy:()=>floor()+E(178,142,50,18,K.suit)+L(222,147,262,154,K.suit,15)+O(268,154,7,K.skin)+L(146,148,138,160,K.skin,10)+head(124,120,24,-1)+rattle(52,150),
+  chest:()=>`<path d="M40 176 L224 132" stroke="${K.adult}" stroke-width="56" stroke-linecap="round"/>`+adultHead(262,116,26,-1)+E(150,120,40,14,K.suit,'transform="rotate(-13 150 120)"')+L(116,130,96,140,K.suit,13)+head(194,100,19,1)+L(172,120,178,130,K.skin,8),
+  back:()=>floor()+E(158,146,46,17,K.suit)+L(120,144,98,112,K.suit,14)+O(96,106,7,K.skin)+L(126,148,92,128,K.suit,14)+O(87,126,7,K.skin)+L(170,138,160,108,K.skin,8)+O(159,103,6,K.skin)+head(214,136,24,1),
+  gym:()=>floor()+`<path d="M70 160 Q160 -10 250 160" stroke="${K.prop}" stroke-width="7" fill="none"/>`+L(130,64,130,92,K.ink,2)+O(130,98,10,K.prop2)+L(186,62,186,84,K.ink,2)+`<rect x="176" y="84" width="20" height="18" rx="5" fill="${K.suit2}"/>`+E(158,146,46,17,K.suit)+L(120,144,100,118,K.suit,14)+O(98,113,7,K.skin)+L(170,138,150,112,K.skin,8)+O(148,107,6,K.skin)+L(180,140,182,110,K.skin,8)+O(182,105,6,K.skin)+head(214,136,24,1),
+  side:()=>floor()+E(150,128,62,13,K.prop2,'opacity=".9"')+E(168,144,44,19,K.suit)+L(204,150,240,154,K.suit,14)+O(246,154,7,K.skin)+L(146,150,132,156,K.skin,9)+O(128,156,6,K.skin)+head(124,132,23,-1),
+  roll:()=>floor()+`<path d="M110 70 a40 40 0 1 1 18 64" stroke="${K.prop}" stroke-width="4" fill="none" stroke-dasharray="7 7"/>`+`<path d="M122 136 l10 -2 -4 10z" fill="${K.prop}"/>`+E(170,146,46,18,K.suit,'transform="rotate(-8 170 146)"')+L(210,146,236,120,K.suit,14)+O(240,116,7,K.skin)+L(206,152,246,156,K.suit,14)+O(252,156,7,K.skin)+head(124,138,24,-1)+L(150,140,140,118,K.skin,8),
+  held:()=>`<rect x="46" y="44" width="118" height="160" rx="54" fill="${K.adult}"/>`+adultHead(104,30,30,1)+E(188,112,22,30,K.suit)+head(192,66,23,1)+L(184,136,178,160,K.suit,12)+L(196,136,200,160,K.suit,12)+L(110,140,196,140,K.adult,18)+O(204,138,10,K.askin),
+  bounce:()=>floor()+`<rect x="70" y="20" width="22" height="80" rx="11" fill="${K.askin}"/><rect x="228" y="20" width="22" height="80" rx="11" fill="${K.askin}"/>`+E(160,98,22,30,K.suit)+L(90,90,140,96,K.askin,14)+L(230,90,180,96,K.askin,14)+head(160,52,23,1)+L(152,122,148,160,K.suit,12)+L(168,122,172,160,K.suit,12)+E(146,162,9,5,K.skin)+E(174,162,9,5,K.skin)+`<path d="M120 150 q-8 -8 0 -16 M200 150 q8 -8 0 -16" stroke="${K.prop}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  sit:()=>floor()+E(152,124,25,31,K.suit)+L(158,150,206,156,K.suit,15)+L(150,154,196,162,K.suit,15)+O(212,154,7,K.skin)+O(202,162,7,K.skin)+L(164,116,192,136,K.skin,8)+O(196,139,6,K.skin)+head(154,78,24,1)+`<rect x="226" y="130" width="26" height="26" rx="5" fill="${K.prop}"/><rect x="232" y="108" width="22" height="22" rx="5" fill="${K.prop2}"/>`,
+  tripod:()=>floor()+E(150,128,25,28,K.suit,'transform="rotate(14 150 128)"')+L(156,150,206,156,K.suit,15)+L(150,154,196,162,K.suit,15)+O(212,154,7,K.skin)+L(166,122,184,160,K.skin,8)+L(158,124,174,162,K.skin,8)+head(166,86,24,1)+rattle(222,152),
+  knees:()=>floor()+E(166,120,30,16,K.prop2)+E(170,112,42,16,K.suit)+L(136,118,130,160,K.skin,9)+O(130,162,6,K.skin)+L(200,118,204,158,K.suit,14)+L(204,160,240,162,K.suit,12)+head(116,98,23,-1)+`<path d="M96 70 q-10 6 0 12 M244 70 q10 6 0 12" stroke="${K.prop}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  crawl:()=>floor()+E(170,116,42,16,K.suit)+L(138,122,132,160,K.skin,9)+L(148,124,150,160,K.skin,9)+O(132,162,6,K.skin)+O(150,162,6,K.skin)+L(200,122,206,158,K.suit,14)+L(206,160,244,162,K.suit,12)+head(118,98,23,-1)+O(56,152,11,K.prop2)+O(52,148,3,"#fff",'opacity=".7"'),
+  kneel:()=>floor()+couch()+E(168,112,22,28,K.suit)+L(164,136,164,160,K.suit,14)+L(164,162,130,164,K.suit,12)+L(176,104,200,100,K.skin,8)+O(204,100,6,K.skin)+head(170,70,23,1)+O(236,76,10,K.prop2),
+  stand:()=>floor()+couch()+E(160,104,21,27,K.suit)+L(154,126,152,160,K.suit,13)+L(166,126,170,160,K.suit,13)+E(150,163,9,5,K.skin)+E(172,163,9,5,K.skin)+L(172,96,198,104,K.skin,8)+O(202,104,6,K.skin)+head(160,62,23,1)+O(238,76,10,K.prop2),
+  walk:()=>floor()+E(160,104,21,27,K.suit)+L(154,126,140,160,K.suit,13)+L(166,126,182,158,K.suit,13)+E(136,163,9,5,K.skin)+E(186,161,9,5,K.skin)+L(148,96,120,84,K.skin,8)+L(172,96,200,84,K.skin,8)+O(118,82,6,K.skin)+O(202,82,6,K.skin)+head(160,62,23,1)+`<path d="M232 120 q12 -6 24 0" stroke="${K.prop}" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4 6"/>`,
+  hands:()=>E(140,132,70,34,K.askin)+L(196,112,224,102,K.askin,16)+L(200,128,232,124,K.askin,16)+L(196,146,226,148,K.askin,16)+E(150,116,32,22,K.skin)+O(170,104,11,K.skin)+rattle(170,104),
+  food:()=>L(110,100,96,172,K.ink,6)+L(210,100,224,172,K.ink,6)+`<rect x="96" y="96" width="128" height="14" rx="7" fill="${K.ink}"/><rect x="74" y="104" width="172" height="14" rx="7" fill="${K.prop}"/>`+E(160,78,26,28,K.suit)+head(160,38,22,1)+L(172,82,196,100,K.skin,8)+O(200,102,6,K.skin)+O(118,100,5,K.prop2)+O(132,98,5,"#7cc36a")+O(222,99,5,K.suit2)+O(110,180,0,K.ink),
+  cup:()=>floor()+E(152,124,25,31,K.suit)+L(158,150,206,156,K.suit,15)+O(212,154,7,K.skin)+L(166,114,182,100,K.skin,8)+`<path d="M176 84 h24 l-3 26 h-18z" fill="${K.prop}"/>`+E(188,86,12,3,"#fff",'opacity=".6"')+head(154,78,24,1),
+  face:()=>adultHead(96,104,52,1)+head(232,112,34,-1)+`<path d="M160 86 c-6 -10 8 -16 10 -6 c2 -10 16 -4 10 6 l-10 10z" fill="${K.suit}"/>`+`<path d="M152 130 q8 -6 16 0 M146 142 q14 -10 28 0" stroke="${K.prop}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  talk:()=>adultHead(96,110,50,1)+head(232,120,32,-1)+`<path d="M132 34 h86 a14 14 0 0 1 14 14 v18 a14 14 0 0 1 -14 14 h-54 l-16 14 v-14 h-16 a14 14 0 0 1 -14 -14 v-18 a14 14 0 0 1 14 -14z" fill="${K.prop2}"/>`+O(158,57,5,K.ink)+O(175,57,5,K.ink)+O(192,57,5,K.ink),
+  card:()=>floor()+E(178,142,50,18,K.suit)+L(222,147,262,154,K.suit,15)+L(146,148,138,160,K.skin,10)+head(124,120,24,-1)+`<rect x="30" y="58" width="62" height="62" rx="6" fill="#fff" stroke="${K.ink}" stroke-width="2"/>`+[0,1,2,3].map(i=>[0,1,2,3].map(j=>(i+j)%2?"":`<rect x="${34+i*14}" y="${62+j*14}" width="14" height="14" fill="#111"/>`).join("")).join(""),
+  sing:()=>adultHead(110,110,50,1)+head(236,118,32,-1)+`<path d="M174 70 v-30 l18 -5 v28" stroke="${K.ink}" stroke-width="3" fill="none"/>`+E(170,70,7,5,K.ink)+E(188,63,7,5,K.ink)+`<path d="M210 54 v-24" stroke="${K.ink}" stroke-width="3"/>`+E(206,55,7,5,K.ink)+`<path d="M160 100 q10 -6 20 0" stroke="${K.prop}" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  book:()=>floor()+E(124,124,25,31,K.suit)+L(130,150,170,158,K.suit,15)+head(126,78,24,1)+`<path d="M168 104 l42 -12 v52 l-42 12z" fill="${K.prop}"/><path d="M252 104 l-42 -12 v52 l42 12z" fill="${K.prop2}"/>`+O(190,116,8,"#fff",'opacity=".8"')+L(222,112,240,116,"#fff",3)+L(222,122,240,126,"#fff",3)+L(140,116,166,122,K.skin,8),
+  mirror:()=>floor()+E(196,142,50,18,K.suit)+L(240,147,276,154,K.suit,15)+L(164,148,156,160,K.skin,10)+head(142,120,24,-1)+E(64,112,32,42,K.prop2)+E(64,112,25,35,"#dff3f1")+O(66,112,13,K.skin,'opacity=".8"')+L(52,86,60,96,"#fff",3),
+  toy:()=>floor()+E(140,124,25,31,K.suit)+L(146,150,190,158,K.suit,15)+head(142,78,24,1)+L(152,116,184,130,K.skin,8)+`<rect x="200" y="140" width="56" height="20" rx="5" fill="${K.prop}"/><rect x="206" y="120" width="44" height="20" rx="5" fill="${K.prop2}"/><rect x="212" y="100" width="32" height="20" rx="5" fill="${K.suit}"/>`+O(78,150,10,K.prop),
+  bath:()=>`<path d="M40 110 h240 v20 a40 40 0 0 1 -40 40 h-160 a40 40 0 0 1 -40 -40z" fill="${K.prop}"/>`+`<rect x="40" y="104" width="240" height="12" rx="6" fill="${K.adult}"/>`+head(150,84,26,1)+L(176,104,196,86,K.skin,8)+O(198,84,6,K.skin)+O(96,94,9,"#dff3f1")+O(82,80,6,"#dff3f1")+O(230,92,8,"#dff3f1")+`<path d="M214 70 l14 -6 l4 16 l-16 2z" fill="${K.prop2}"/>`,
+  peek:()=>floor()+E(124,124,25,31,K.suit)+L(130,150,170,158,K.suit,15)+head(126,78,24,1)+L(136,114,170,132,K.skin,8)+`<path d="M190 160 q8 -64 34 -66 q26 2 34 66z" fill="${K.prop2}"/>`+O(224,90,10,K.suit)+`<path d="M200 60 q6 -8 12 0 M228 54 q6 -8 12 0" stroke="${K.prop}" stroke-width="3" fill="none" stroke-linecap="round"/>`};
+  return `<svg viewBox="0 0 320 200" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">${(S[pose]||S.face)()}</svg>`;
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
 const CDC=[["2 months","Head up on tummy; moves arms and legs; opens hands briefly","Calms when picked up; smiles back; sounds other than crying; reacts to loud sounds","Watches you move; looks at a toy for several seconds"],["4 months","Head steady when held; holds a toy; swings at toys; hands to mouth; pushes up on forearms","Smiles to get attention; chuckles; coos; makes sounds back; turns to your voice","Opens mouth when hungry; looks at own hands"],["6 months","Rolls tummy to back; straight-arm push-up; leans on hands to sit","Knows familiar people; likes the mirror; laughs; takes turns with sounds; raspberries; squeals","Mouths things; reaches for a wanted toy; closes lips when full"],["9 months","Gets to sitting; sits without support; passes hand to hand; rakes food","Shy with strangers; facial expressions; looks when called; reacts when you leave; peekaboo; 'mamama'; arms up","Looks for dropped things; bangs two things together"],["12 months","Pulls to stand; cruises; drinks from held cup; thumb-finger pick-up","Pat-a-cake; waves; 'mama'/'dada'; understands 'no'","Puts things in a container; looks for hidden things"]];
 const CHECKS=[["c1","1–4 weeks"],["c2","6–8 weeks"],["c3","4 months (some states)"],["c4","6 months"],["c5","12 months"]];
-const TAG={M:"Movement",C:"Social",T:"Thinking"};
-const $=id=>document.getElementById(id);
-const S={weeks:{},ms:{},checks:{},settings:{}};
-let cur=1,db=null,canWrite=true,jumped=false;
+const $=id=>document.getElementById(id),app=$("app");
+// Shared state (mirrors the db collections of the same names)
+const S={settings:{},weeks:{},milestones:{},checks:{},sessions:{}};
+try{const s=JSON.parse(localStorage.getItem("by2-state")||"null");if(s)Object.keys(S).forEach(k=>{if(s[k])S[k]=s[k]})}catch(e){}
+const ui={view:"pick",br:0,wk:0,tab:"move"};
+let db=null,canWrite=true,jumped=false;
 const pad=n=>String(n).padStart(2,"0");
-const wk=n=>S.weeks["w"+pad(n)]||{p:[0,0,0,0,0,0,0],c:[0,0,0,0,0,0,0],note:""};
-try{const s=localStorage.getItem("by-week");if(s)cur=Math.min(52,Math.max(1,+s||1))}catch(e){}
-function store(){try{localStorage.setItem("by-state",JSON.stringify(S))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem("by-state")||"null");if(s){Object.assign(S,s)}}catch(e){}
+const localDay=()=>{const t=new Date();return t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate())};
+const baby=()=>S.settings.baby||{};
+const nowWk=()=>{const a=babyAge(baby().born,baby().early);return a&&a.wk>=1&&a.wk<=52?a.wk:0};
+function store(){try{localStorage.setItem("by2-state",JSON.stringify(S))}catch(e){}}
 const chains={};
 function save(col,id,body){
   store();if(!db||!canWrite)return;
   const k=col+"/"+id;
   chains[k]=(chains[k]||Promise.resolve()).then(()=>db.collection(col).doc(id).set(body)).catch(e=>{
-    if(e&&e.code==="invalid_argument"){canWrite=false;$("status").textContent="You can view this log but not change it. Ask the owner to invite you as an editor."}
+    if(e&&e.code==="invalid_argument"){canWrite=false;$("status").textContent="View only. Ask the owner to invite you as an Editor to save changes."}
     else $("status").textContent="Couldn't save just now. Your change is kept on this device.";
   });
 }
-function age(){
-  const b=(S.settings.baby||{}),born=b.born;if(!born)return null;
-  const t=new Date(),today=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()),bd=Date.parse(born+"T00:00:00Z");
-  if(isNaN(bd))return null;
-  const real=Math.floor((today-bd)/864e5),early=+(b.early||0),d=real-early*7;
-  return {real,early,d,wk:d<0?0:Math.floor(d/7)+1,day:d<0?-1:d%7,start:new Date(bd+early*7*864e5)};
+const wkDoc=w=>S.weeks["w"+pad(w)]||{};
+
+// ---- birth date ----
+$("be").innerHTML=Array.from({length:17},(_,i)=>`<option value="${i}">${i||"On time"}</option>`).join("");
+$("bornBtn").onclick=()=>{$("bd").value=baby().born||"";$("be").value=String(baby().early||0);$("dlg").showModal()};
+$("dlg").onclose=()=>{if($("dlg").returnValue!=="ok")return;S.settings.baby={born:$("bd").value,early:+$("be").value||0};save("settings","baby",S.settings.baby);const n=nowWk();if(n)openWeek(n);else render()};
+
+// ---- header ----
+function header(){
+  $("seg").innerHTML=BR.map((b,i)=>`<button data-b="${i}" aria-pressed="${ui.view!=="guide"&&i===ui.br}">${b.n.replace(" months"," mo")}</button>`).join("");
+  $("seg").querySelectorAll("button").forEach(b=>b.onclick=()=>{ui.br=+b.dataset.b;ui.view="pick";render()});
+  const n=nowWk();$("bornBtn").textContent=n?"Week "+n+" now":(baby().born?"Birth date":"Set birth date");$("bornBtn").classList.toggle("on",!!n);
+  $("guideBtn").classList.toggle("on",ui.view==="guide");
+  $("bar").hidden=ui.view!=="week";
 }
-const nowWk=()=>{const a=age();return a&&a.wk>=1&&a.wk<=52?a.wk:0};
-const fmt=d=>d.toLocaleDateString("en-AU",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
-function bornUI(){
-  const a=age(),box=$("bAge"),b=box.querySelector("b"),sp=box.querySelector("span");
-  const bb=S.settings.baby||{};
-  if(document.activeElement!==$("bDate"))$("bDate").value=bb.born||"";
-  if(document.activeElement!==$("bEarly"))$("bEarly").value=String(bb.early||0);
-  $("toNow").hidden=!(nowWk()&&cur!==nowWk());
-  if(!a){b.textContent="Add your baby's birth date";sp.textContent="The app will highlight the week to be doing now.";return}
-  const wd=Math.floor(Math.max(a.real,0)/7),dd=Math.max(a.real,0)%7;
-  const old=wd+(wd===1?" week":" weeks")+(dd?", "+dd+(dd===1?" day":" days"):"")+" old";
-  if(a.d<0){b.textContent="Week 1 starts "+fmt(a.start);sp.textContent=old+". Using corrected age for "+a.early+" weeks early."}
-  else if(a.wk>52){b.textContent="Past the first year";sp.textContent=old+". Happy first birthday!"}
-  else{b.textContent="Week "+a.wk+", day "+(a.day+1);sp.textContent=old+(a.early?" (corrected age, "+a.early+" weeks early)":"")+". Do the activities for week "+a.wk+"."}
+// ---- pick a week ----
+function pick(){
+  const b=BR[ui.br],n=nowWk();let h="";
+  for(let w=b.a;w<=b.b;w++)h+=`<button class="wk${w===n?" now":""}" data-w="${w}"><div class="d">${art(PF[w-1][2])}</div><b>Week ${w}</b><small>${esc(P[w-1][0])}</small></button>`;
+  app.innerHTML=`<div class="pick"><h2>${b.n}: pick a week</h2><p>${b.t}. ${n?"Your baby is in week "+n+".":"Set the birth date to see which week is now."}</p><div class="grid">${h}</div></div>`;
+  app.querySelectorAll("[data-w]").forEach(x=>x.onclick=()=>openWeek(+x.dataset.w));
 }
-function ribbon(){
-  const r=$("ribbon");let h="";
-  for(let q=0;q<4;q++){h+=`<div class="rl">${["0–3 mo","3–6 mo","6–9 mo","9–12 mo"][q]}</div>`;
-    for(let i=1;i<=13;i++){const n=q*13+i,w=wk(n),ph=w.p.filter(Boolean).length/7*100,ch=w.c.filter(Boolean).length/7*100;
-      const nw=nowWk(),g=nw?MS.find(x=>nw>=x[1]&&nw<=x[2]):null;
-      h+=`<button class="cell${n===cur?" sel":""}${w.note?" note":""}${n===nw?" now":""}${g&&n>=g[1]&&n<=g[2]&&n!==nw?" win":""}${nw&&n<nw?" past":""}" data-w="${n}" aria-label="Week ${n}"><i style="height:${ph}%"></i><i style="height:${ch}%"></i><span>${n}</span></button>`}}
-  r.innerHTML=h;
-  let d=0;Object.values(S.weeks).forEach(w=>{d+=(w.p||[]).filter(Boolean).length+(w.c||[]).filter(Boolean).length});
-  $("sDays").textContent=d;$("sMs").textContent=Object.values(S.ms).filter(m=>m&&m.done).length;$("sWk").textContent=nowWk()||"–";bornUI();
+function openWeek(w){ui.wk=w;ui.br=brOf(w);ui.view="week";ui.tab="move";render();scrollTo(0,0)}
+// ---- week pages ----
+function exPage(kind,cls,row,f,key){
+  const t=times(f[0]),d=(S.sessions[localDay()]||{})[key]||0;
+  return `<div class="page"><div class="disc">${art(f[2])}</div><div><div class="kind ${cls}">${kind}</div><h3>${esc(row[0])}</h3>
+  <div class="often"><div><b>${esc(f[0])}</b><span>${esc(f[1])} each time</span></div>${t?`<div class="dots" data-k="${key}">${Array.from({length:t},(_,i)=>`<button aria-pressed="${i<d}" aria-label="Session ${i+1} today"></button>`).join("")}<em>${Math.min(d,t)} of ${t} today</em></div>`:""}</div>
+  <p>${esc(row[1])}</p><p class="why">${esc(row[2])}</p></div></div>`;
 }
-function days(el,arr,kind){
-  const a=age(),td=a&&a.wk===cur?a.day:-1;
-  el.innerHTML=arr.map((v,i)=>`<button class="day${i===td?" today":""}" data-k="${kind}" data-i="${i}" aria-pressed="${!!v}" aria-label="Day ${i+1}${i===td?", today":""}">${v?"✓":(i+1)}</button>`).join("");
+function msPage(w){
+  const gi=MS.findIndex(x=>w>=x[1]&&w<=x[2]),g=MS[gi];
+  return `<h3 style="font-size:30px;margin-bottom:6px">Milestones, weeks ${g[0]}</h3><p style="color:var(--soft);margin:0 0 14px">Typical skills around now. Every baby has their own timing. Tick one when you see it.</p>
+  <div class="mrow">${g[3].map((m,ii)=>{const id="m"+gi+"_"+ii,s=S.milestones[id]||{};return `<div class="m${s.done?" seen":""}"><div class="d">${art(msPose(m))}</div><p>${esc(m.slice(2))}</p>
+  <div class="seenrow"><label><input type="checkbox" data-m="${id}" ${s.done?"checked":""}>Seen it</label>${s.done?`<input type="date" data-md="${id}" aria-label="Date seen">`:""}</div></div>`}).join("")}</div>`;
 }
+function notesPage(w){return `<h3 style="font-size:30px;margin-bottom:6px">Notes for week ${w}</h3><p style="color:var(--soft);margin:0 0 12px">First times, favourite games, questions for the nurse.</p><textarea id="wNote" aria-label="Notes for this week"></textarea><div class="msg" id="wMsg"></div>`}
 function week(){
-  const p=P[cur-1],c=C[cur-1],w=wk(cur),mo=Math.floor((cur-1)/4.345);
-  $("wTitle").textContent="Week "+cur;if(cur===nowWk()){const s=document.createElement("span");s.className="badge";s.textContent="Now";$("wTitle").append(s)}
-  $("wSub").textContent=(mo<1?"Newborn":"About "+mo+(mo===1?" month":" months"))+" · "+(w.p.filter(Boolean).length+w.c.filter(Boolean).length)+" of 14 activity days ticked";
-  $("pF").textContent=p[0];$("pA").textContent=p[1];$("pW").textContent=p[2];
-  $("cF").textContent=c[0];$("cA").textContent=c[1];$("cW").textContent=c[2];
-  days($("pD"),w.p,"p");days($("cD"),w.c,"c");
-  if(document.activeElement!==$("wNote"))$("wNote").value=w.note||"";
-  $("prev").disabled=cur===1;$("next").disabled=cur===52;
+  const w=ui.wk;let body;
+  if(ui.tab==="move")body=exPage("Movement","",P[w-1],PF[w-1],"p"+w);
+  else if(ui.tab==="think")body=exPage("Thinking and talking","c",C[w-1],CF[w-1],"c"+w);
+  else if(ui.tab==="ms")body=msPage(w);
+  else body=notesPage(w);
+  app.innerHTML=`<div class="tabs">${[["move","Movement"],["think","Thinking"],["ms","Milestones"],["notes","Notes"]].map(([k,l])=>`<button data-t="${k}" aria-pressed="${ui.tab===k}">${l}</button>`).join("")}</div>${body}`;
+  app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ui.tab=b.dataset.t;render()});
+  app.querySelectorAll("[data-md]").forEach(el=>{el.value=(S.milestones[el.dataset.md]||{}).date||""});
+  const ta=$("wNote");if(ta){ta.value=wkDoc(w).note||""}
+  $("lbl").textContent="Week "+w+(w===nowWk()?" · Now":"");$("pv").disabled=w===1;$("nx").disabled=w===52;
 }
-function msView(){
-  let done=0,total=0;const ref=nowWk()||cur;
-  $("mList").innerHTML=MS.map((g,gi)=>{
-    const items=g[3].map((s,ii)=>{const id="m"+gi+"_"+ii,m=S.ms[id]||{},t=s[0];total++;if(m.done)done++;
-      return `<div class="mi"><input type="checkbox" data-m="${id}" id="${id}" ${m.done?"checked":""}><label for="${id}"><span class="tag t${t}">${TAG[t]}</span>${s.slice(2)}</label><input type="date" data-md="${id}" aria-label="Date reached"></div>`}).join("");
-    return `<div class="mw${ref>=g[1]&&ref<=g[2]?" now":""}"><h3>Weeks ${g[0]}<small>${ref>=g[1]&&ref<=g[2]?(nowWk()?"Your baby is here":"You're viewing this"):""}</small></h3>${items}</div>`}).join("");
-  document.querySelectorAll("[data-md]").forEach(el=>{el.value=(S.ms[el.dataset.md]||{}).date||""});
-  $("mBar").style.width=(done/total*100)+"%";
-}
-function notesView(){
-  $("chk").tBodies[0].innerHTML=CHECKS.map(([id,name])=>`<tr><td data-l="Check"><b>${name}</b></td>${["date","weight","length","head","notes"].map(f=>`<td data-l="${f[0].toUpperCase()+f.slice(1)}"><input data-c="${id}" data-f="${f}" ${f==="date"?'type="date"':""} aria-label="${name} ${f}"></td>`).join("")}</tr>`).join("");
-  document.querySelectorAll("[data-c]").forEach(el=>{el.value=(S.checks[el.dataset.c]||{})[el.dataset.f]||""});
-  const list=Object.keys(S.weeks).sort().filter(k=>S.weeks[k].note);
-  const box=$("allNotes");box.innerHTML="";
-  if(!list.length){box.innerHTML='<p style="color:var(--soft)">No notes yet. Add one under This week.</p>';return}
-  list.forEach(k=>{const d=document.createElement("div");d.className="mw";d.style.marginBottom="10px";const h=document.createElement("h3");h.textContent="Week "+(+k.slice(1));const p=document.createElement("p");p.style.margin="0";p.style.whiteSpace="pre-wrap";p.textContent=S.weeks[k].note;d.append(h,p);box.append(d)});
-}
-$("cdc").innerHTML=CDC.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${["Age","Movement","Social","Thinking"][i]}">${i?c:"<b>"+c+"</b>"}</td>`).join("")}</tr>`).join("");
-let tab="week";
-function show(t){tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));["week","ms","notes","guide"].forEach(v=>$("v-"+v).hidden=v!==t);render()}
-function render(){ribbon();if(tab==="week")week();if(tab==="ms")msView();if(tab==="notes")notesView()}
-function go(n){cur=Math.min(52,Math.max(1,n));try{localStorage.setItem("by-week",cur)}catch(e){}if(tab!=="week"&&tab!=="ms")show("week");else render()}
-document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)};
-$("ribbon").onclick=e=>{const b=e.target.closest(".cell");if(b)go(+b.dataset.w)};
-$("bEarly").innerHTML=Array.from({length:17},(_,i)=>`<option value="${i}">${i?i:"On time (0)"}</option>`).join("");
-function saveBaby(){const born=$("bDate").value,early=+$("bEarly").value||0;S.settings.baby={born,early};save("settings","baby",S.settings.baby);const n=nowWk();if(n){jumped=true;go(n)}else render()}
-$("bDate").onchange=saveBaby;$("bEarly").onchange=saveBaby;
-$("bornF").onsubmit=e=>e.preventDefault();
-$("toNow").onclick=()=>{const n=nowWk();if(n)go(n)};
-$("prev").onclick=()=>go(cur-1);$("next").onclick=()=>go(cur+1);
-document.querySelector(".cards").onclick=e=>{const b=e.target.closest(".day");if(!b)return;
-  const id="w"+pad(cur),w=JSON.parse(JSON.stringify(wk(cur)));w[b.dataset.k][+b.dataset.i]=w[b.dataset.k][+b.dataset.i]?0:1;S.weeks[id]=w;save("weeks",id,w);render()};
+app.addEventListener("click",e=>{const b=e.target.closest(".dots button");if(!b)return;const el=b.parentElement,i=[...el.querySelectorAll("button")].indexOf(b),day=localDay(),doc=Object.assign({},S.sessions[day]||{}),c=doc[el.dataset.k]||0;
+  doc[el.dataset.k]=c===i+1?i:i+1;S.sessions[day]=doc;save("sessions",day,doc);render()});
+app.addEventListener("change",e=>{const el=e.target,id=el.dataset.m||el.dataset.md;if(!id)return;const m=Object.assign({},S.milestones[id]||{});
+  if(el.dataset.m){m.done=el.checked;if(el.checked&&!m.date)m.date=localDay()}else{m.date=el.value;if(el.value)m.done=true}
+  S.milestones[id]=m;save("milestones",id,m);render()});
 let nt;
-$("wNote").oninput=()=>{const id="w"+pad(cur),w=JSON.parse(JSON.stringify(wk(cur)));w.note=$("wNote").value;S.weeks[id]=w;$("wMsg").textContent="Saving…";clearTimeout(nt);nt=setTimeout(()=>{save("weeks",id,w);$("wMsg").textContent="Saved";ribbon()},800)};
-$("mList").onchange=e=>{const el=e.target,id=el.dataset.m||el.dataset.md;if(!id)return;const m=Object.assign({},S.ms[id]||{});
-  if(el.dataset.m){m.done=el.checked;if(el.checked&&!m.date)m.date=new Date().toISOString().slice(0,10)}else{m.date=el.value;if(el.value)m.done=true}
-  S.ms[id]=m;save("milestones",id,m);render()};
-$("chk").onchange=e=>{const el=e.target,id=el.dataset.c;if(!id)return;const c=Object.assign({},S.checks[id]||{});c[el.dataset.f]=el.value;S.checks[id]=c;save("checks",id,c);$("cMsg").textContent="Saved"};
-document.addEventListener("keydown",e=>{if(tab!=="week"||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="ArrowLeft")go(cur-1);if(e.key==="ArrowRight")go(cur+1)});
-if(nowWk()){cur=nowWk();jumped=true}
-render();
+app.addEventListener("input",e=>{if(e.target.id!=="wNote")return;const id="w"+pad(ui.wk),d=Object.assign({},wkDoc(ui.wk));d.note=e.target.value;S.weeks[id]=d;$("wMsg").textContent="Saving…";clearTimeout(nt);nt=setTimeout(()=>{save("weeks",id,d);$("wMsg").textContent="Saved"},800)});
+// ---- guide and log ----
+function guide(){
+  app.innerHTML=`<h2 style="font-size:30px;margin-bottom:14px">Guide and log</h2>
+  <div class="guide">
+   <div class="box"><h3>Daily targets (Australia)</h3><ul><li>Tummy time: at least 30 minutes a day, spread out, until crawling</li><li>Active floor play several times a day; more is better</li><li>No more than 1 hour at a time in a pram, car seat or high chair</li><li>No screens</li><li>Sleep: 14 to 17 hours (0 to 3 months), 12 to 16 hours (4 to 11 months)</li></ul></div>
+   <div class="box"><h3>Safety on every page</h3><ul><li>Back to sleep, tummy to play, always supervised</li><li>Clear the floor of small objects, cords and tip-over risks</li><li>Stop when your baby turns away, arches, fusses or yawns</li><li>Support head and neck until head control is firm (about 4 months)</li></ul></div>
+   <div class="box"><h3>Reading the weeks</h3><ul><li>Weeks are a guide; milestone ranges are wide</li><li>Born before 37 weeks? Use corrected age until about 2 years</li><li>Match activities to what your baby can do today</li><li>Repetition beats variety</li></ul></div>
+   <div class="box"><h3>Talk to your GP or nurse if your baby</h3><ul><li>Loses a skill they used to have</li><li>Doesn't react to loud sounds, or turn to voices by about 4 months</li><li>Doesn't follow faces or smile at people by about 3 months</li><li>Is very stiff or floppy, or fists stay tight after 3 months</li><li>Uses one side much more, or prefers one hand before 12 months</li><li>Isn't sitting alone by about 9 months</li><li>Isn't babbling, responding to name or gesturing by 9 to 12 months</li><li>Isn't pulling to stand or moving about by 12 months</li></ul></div>
+  </div>
+  <details open><summary>Health check log</summary><div class="scroll log"><table class="stack" id="chk"><thead><tr><th>Check</th><th>Date</th><th>Weight</th><th>Length</th><th>Head</th><th>Notes</th></tr></thead><tbody>${CHECKS.map(([id,name])=>`<tr><td data-l="Check"><b>${name}</b></td>${["date","weight","length","head","notes"].map(f=>`<td data-l="${f[0].toUpperCase()+f.slice(1)}"><input data-c="${id}" data-f="${f}" ${f==="date"?'type="date"':""} aria-label="${name} ${f}"></td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="msg" id="cMsg"></div></details>
+  <details><summary>All weekly notes</summary><div class="notes" id="allNotes"></div></details>
+  <details><summary>CDC checkpoints (75% of babies do these by this age)</summary><div class="scroll"><table class="stack"><thead><tr><th>Age</th><th>Movement</th><th>Social</th><th>Thinking</th></tr></thead><tbody>${CDC.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${["Age","Movement","Social","Thinking"][i]}">${i?c:"<b>"+c+"</b>"}</td>`).join("")}</tr>`).join("")}</tbody></table></div></details>
+  <details><summary>Sources and help</summary><ul>
+   <li><a href="https://www.health.gov.au/topics/physical-activity-and-exercise/physical-activity-and-exercise-guidelines-for-all-australians/for-infants-toddlers-and-preschoolers-birth-to-5-years">Australian 24-hour movement guidelines</a></li>
+   <li><a href="https://rednose.org.au/safe-sleep-and-safer-pregnancy/pregnancy-to-birth/six-safe-sleep-recommendations/">Red Nose safe sleep</a></li>
+   <li><a href="https://raisingchildren.net.au/newborns/play-learning/play-ideas/tummy-time">Raising Children Network: tummy time</a></li>
+   <li><a href="https://www.allergy.org.au/patients/allergy-prevention/ascia-how-to-introduce-solid-foods-to-babies">ASCIA: introducing solids</a></li>
+   <li><a href="https://www.cdc.gov/act-early/milestones/index.html">CDC milestone checklists</a></li>
+   <li><a href="https://developingchild.harvard.edu/science/key-concepts/serve-and-return/">Harvard: serve and return</a></li>
+   <li>Help: your GP, child and family health nurse, Pregnancy Birth and Baby 1800 882 436, emergency 000</li></ul></details>`;
+  app.querySelectorAll("[data-c]").forEach(el=>{el.value=(S.checks[el.dataset.c]||{})[el.dataset.f]||""});
+  $("chk").onchange=e=>{const el=e.target,id=el.dataset.c;if(!id)return;const c=Object.assign({},S.checks[id]||{});c[el.dataset.f]=el.value;S.checks[id]=c;save("checks",id,c);$("cMsg").textContent="Saved"};
+  const box=$("allNotes"),list=Object.keys(S.weeks).sort().filter(k=>S.weeks[k]&&S.weeks[k].note);
+  if(!list.length){box.innerHTML='<p style="color:var(--soft)">No notes yet. Add them on a week\'s Notes tab.</p>'}
+  else list.forEach(k=>{const d=document.createElement("div");d.className="n";const b=document.createElement("b");b.textContent="Week "+(+k.slice(1));const p=document.createElement("p");p.textContent=S.weeks[k].note;d.append(b,p);box.append(d)});
+}
+$("guideBtn").onclick=()=>{ui.view=ui.view==="guide"?(ui.wk?"week":"pick"):"guide";render();scrollTo(0,0)};
+function render(){
+  header();
+  const ae=document.activeElement;if(ae&&ae.id==="wNote"&&ui.view==="week"&&ui.tab==="notes"){$("lbl").textContent="Week "+ui.wk;return}
+  if(ui.view==="guide"){if(!(ae&&ae.closest&&ae.closest("#chk")))guide()}else if(ui.view==="week")week();else pick();
+}
+$("pv").onclick=()=>{const t=ui.tab;openWeek(ui.wk-1);ui.tab=t;render()};$("nx").onclick=()=>{const t=ui.tab;openWeek(ui.wk+1);ui.tab=t;render()};
+$("allW").onclick=()=>{ui.view="pick";render()};
+document.addEventListener("keydown",e=>{if(ui.view!=="week"||document.querySelector("dialog[open]")||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==="ArrowLeft"&&ui.wk>1)$("pv").click();if(e.key==="ArrowRight"&&ui.wk<52)$("nx").click()});
+const n0=nowWk();if(n0){jumped=true;openWeek(n0)}else render();
+// ---- shared saving between parents ----
 (async()=>{
   try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
-  if(!db){$("status").textContent="Saved on this phone. Works offline.";return}
-  const user=await window.claude.use("user").catch(()=>null);
-  const cw=user?await user.can("data.write").catch(()=>null):null;if(cw===false){canWrite=false;$("status").textContent="View only. Ask the owner to invite you as an editor to tick things off."}
+  if(!db){$("status").textContent="Saved on this device. Works offline.";return}
+  let user=null;try{user=await window.claude.use("user")}catch(e){}
+  const cw=user?await user.can("data.write").catch(()=>null):null;if(cw===false){canWrite=false;$("status").textContent="View only. Ask the owner to invite you as an Editor to save changes."}
   const t=setTimeout(()=>{$("status").textContent="Can't reach the shared log yet; showing what this device has."},10000);
-  const map={weeks:"weeks",milestones:"ms",checks:"checks",settings:"settings"};
-  Object.keys(map).forEach(col=>db.collection(col).onSnapshot(snap=>{
-    if(!snap.metadata.fromCache){clearTimeout(t);if(canWrite)$("status").textContent="Shared log, synced live between parents."}
+  Object.keys(S).forEach(col=>db.collection(col).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){clearTimeout(t);if(canWrite)$("status").textContent="Shared between parents, saved live."}
     const o={};snap.docs.forEach(d=>{o[d.id]=d.data()});
-    if(snap.empty&&!snap.metadata.fromCache&&Object.keys(S[map[col]]).length&&canWrite){Object.entries(S[map[col]]).forEach(([id,b])=>save(col,id,b));return}
-    S[map[col]]=o;store();
-    if(col==="settings"&&!jumped&&nowWk()){jumped=true;cur=nowWk()}
+    if(snap.empty&&!snap.metadata.fromCache&&Object.keys(S[col]).length&&canWrite){Object.entries(S[col]).forEach(([id,b])=>save(col,id,b));return}
+    S[col]=o;store();
+    if(col==="settings"&&!jumped&&nowWk()){jumped=true;openWeek(nowWk());return}
     render();
   },()=>{clearTimeout(t);$("status").textContent="Shared log unavailable; saving on this device."}));
 })();

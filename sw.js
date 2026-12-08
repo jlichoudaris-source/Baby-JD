@@ -1,18 +1,18 @@
 /* Offline service worker for Baby's First Year.
    To push an update to everyone's phone: change VERSION, then upload this file again. */
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "baby-year-" + VERSION;
 
 const CORE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./lib/nunito.css",
+  "./lib/fonts.css",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png"
 ];
-const OPTIONAL = ["./lib/Nunito-VariableFont_wght.ttf"];
+const OPTIONAL = ["./lib/Nunito-VariableFont_wght.ttf", "./lib/Baloo2-VariableFont_wght.ttf"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
