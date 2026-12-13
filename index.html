@@ -121,6 +121,21 @@ a{color:var(--c)}
 .notes .n{background:rgba(255,255,255,.06);border-radius:14px;padding:12px 16px;margin-bottom:10px}
 .notes .n b{font-family:"Baloo 2",sans-serif;font-size:18px}
 .notes .n p{margin:4px 0 0;white-space:pre-wrap}
+.big h2{font-size:30px;margin-bottom:6px}
+.big .lead{color:var(--soft);margin:0 0 6px}
+.big h3.sec{font-size:26px;margin:22px 0 12px}
+.big h3.sec.p{color:var(--p)}
+.big h3.sec.c{color:var(--c)}
+.big .m .st{display:block;font-size:13px;font-weight:900;color:var(--soft);padding:12px 14px 0}
+.big .m p{padding-top:2px;font-size:18px}
+.big .m .ages{padding:0 14px 10px;font-size:14px;color:var(--soft)}
+.big .m .ages b{color:var(--ink);font-size:16px}
+.big .m .ask{padding:0 14px 10px;font-size:13px;color:var(--soft)}
+.tl{position:relative;height:12px;margin:2px 14px 4px;background:rgba(255,255,255,.08);border-radius:99px}
+.tl i{position:absolute;top:0;bottom:0;border-radius:99px}
+.tl .r{opacity:.35}
+.tl .now{width:3px;margin-left:-1px;top:-4px;bottom:-4px;background:var(--m);border-radius:2px}
+.tlx{display:flex;justify-content:space-between;margin:0 14px 10px;font-size:11px;color:var(--soft)}
 @media(max-width:760px){.page,.guide{grid-template-columns:minmax(0,1fr);gap:16px}.seg button{font-size:14px}}
 @media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tabs button{padding:8px 2px;font-size:14px}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0;align-items:center}.stack td::before{content:attr(data-l);font-size:13px;color:var(--soft);white-space:nowrap}.stack td input{max-width:62%}}
@@ -128,7 +143,7 @@ a{color:var(--c)}
 </head>
 <body>
 <header class="gut"><div class="wrap">
-  <div class="top"><h1>Baby's First Year</h1><div class="hb"><button class="pill" id="bornBtn">Set birth date</button><button class="pill" id="guideBtn">Guide and log</button></div></div>
+  <div class="top"><h1>Baby's First Year</h1><div class="hb"><button class="pill" id="bornBtn">Set birth date</button><button class="pill" id="bigBtn">Milestones</button><button class="pill" id="guideBtn">Guide and log</button></div></div>
   <div class="seg" id="seg"></div>
   <div class="status" id="status"></div>
 </div></header>
@@ -311,6 +326,7 @@ function art(pose,K){
   const rattle=(x,y)=>L(x,y,x+16,y-20,K.prop,7)+O(x+22,y-28,13,K.prop2)+O(x+18,y-31,3,"#fff",'opacity=".7"');
   const couch=()=>`<rect x="196" y="96" width="104" height="66" rx="14" fill="${K.adult}" opacity=".9"/><rect x="196" y="84" width="104" height="26" rx="12" fill="${K.adult}"/>`+L(214,162,214,170,K.ink,6)+L(284,162,284,170,K.ink,6);
   const adultHead=(x,y,r,f=1)=>O(x,y,r,K.askin)+`<path d="M${x-r} ${y-r*.1} Q${x-r*.9} ${y-r*1.25} ${x+r*.1} ${y-r*1.05} Q${x+r*1.05} ${y-r*.9} ${x+r} ${y-r*.15} Q${x+r*.3} ${y-r*.75} ${x-r} ${y-r*.1}Z" fill="${K.hair}"/>`+O(x+f*r*.42,y+r*.02,3.2,K.ink)+`<path d="M${x+f*r*.2} ${y+r*.45} q${f*r*.2} ${r*.18} ${f*r*.4} 0" stroke="${K.ink}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const say=txt=>adultHead(92,120,48,1)+head(232,128,32,-1)+`<path d="M162 22 h126 a14 14 0 0 1 14 14 v26 a14 14 0 0 1 -14 14 h-44 l-14 14 v-14 h-68 a14 14 0 0 1 -14 -14 v-26 a14 14 0 0 1 14 -14z" fill="${K.prop2}"/><text x="225" y="57" text-anchor="middle" font-family="'Baloo 2',Nunito,sans-serif" font-weight="800" font-size="24" fill="${K.ink}">${txt}</text>`;
   const S={
   tummy:()=>floor()+E(178,142,50,18,K.suit)+L(222,147,262,154,K.suit,15)+O(268,154,7,K.skin)+L(146,148,138,160,K.skin,10)+head(124,120,24,-1)+rattle(52,150),
   chest:()=>`<path d="M40 176 L224 132" stroke="${K.adult}" stroke-width="56" stroke-linecap="round"/>`+adultHead(262,116,26,-1)+E(150,120,40,14,K.suit,'transform="rotate(-13 150 120)"')+L(116,130,96,140,K.suit,13)+head(194,100,19,1)+L(172,120,178,130,K.skin,8),
@@ -338,6 +354,9 @@ function art(pose,K){
   mirror:()=>floor()+E(196,142,50,18,K.suit)+L(240,147,276,154,K.suit,15)+L(164,148,156,160,K.skin,10)+head(142,120,24,-1)+E(64,112,32,42,K.prop2)+E(64,112,25,35,"#dff3f1")+O(66,112,13,K.skin,'opacity=".8"')+L(52,86,60,96,"#fff",3),
   toy:()=>floor()+E(140,124,25,31,K.suit)+L(146,150,190,158,K.suit,15)+head(142,78,24,1)+L(152,116,184,130,K.skin,8)+`<rect x="200" y="140" width="56" height="20" rx="5" fill="${K.prop}"/><rect x="206" y="120" width="44" height="20" rx="5" fill="${K.prop2}"/><rect x="212" y="100" width="32" height="20" rx="5" fill="${K.suit}"/>`+O(78,150,10,K.prop),
   bath:()=>`<path d="M40 110 h240 v20 a40 40 0 0 1 -40 40 h-160 a40 40 0 0 1 -40 -40z" fill="${K.prop}"/>`+`<rect x="40" y="104" width="240" height="12" rx="6" fill="${K.adult}"/>`+head(150,84,26,1)+L(176,104,196,86,K.skin,8)+O(198,84,6,K.skin)+O(96,94,9,"#dff3f1")+O(82,80,6,"#dff3f1")+O(230,92,8,"#dff3f1")+`<path d="M214 70 l14 -6 l4 16 l-16 2z" fill="${K.prop2}"/>`,
+  babble:()=>say("ba-ba-ba"),
+  word:()=>say("mama!"),
+  words:()=>say("more milk"),
   peek:()=>floor()+E(124,124,25,31,K.suit)+L(130,150,170,158,K.suit,15)+head(126,78,24,1)+L(136,114,170,132,K.skin,8)+`<path d="M190 160 q8 -64 34 -66 q26 2 34 66z" fill="${K.prop2}"/>`+O(224,90,10,K.suit)+`<path d="M200 60 q6 -8 12 0 M228 54 q6 -8 12 0" stroke="${K.prop}" stroke-width="3" fill="none" stroke-linecap="round"/>`};
   return `<svg viewBox="0 0 320 200" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid meet">${(S[pose]||S.face)()}</svg>`;
 }
@@ -345,6 +364,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 const CDC=[["2 months","Head up on tummy; moves arms and legs; opens hands briefly","Calms when picked up; smiles back; sounds other than crying; reacts to loud sounds","Watches you move; looks at a toy for several seconds"],["4 months","Head steady when held; holds a toy; swings at toys; hands to mouth; pushes up on forearms","Smiles to get attention; chuckles; coos; makes sounds back; turns to your voice","Opens mouth when hungry; looks at own hands"],["6 months","Rolls tummy to back; straight-arm push-up; leans on hands to sit","Knows familiar people; likes the mirror; laughs; takes turns with sounds; raspberries; squeals","Mouths things; reaches for a wanted toy; closes lips when full"],["9 months","Gets to sitting; sits without support; passes hand to hand; rakes food","Shy with strangers; facial expressions; looks when called; reacts when you leave; peekaboo; 'mamama'; arms up","Looks for dropped things; bangs two things together"],["12 months","Pulls to stand; cruises; drinks from held cup; thumb-finger pick-up","Pat-a-cake; waves; 'mama'/'dada'; understands 'no'","Puts things in a container; looks for hidden things"]];
+// Big milestones: 3 steps to walking, 3 steps to talking. Ages in months.
+// u = when most babies do it, r = full normal range, ask = when to talk to your GP or nurse.
+const BIG=[
+ {k:"walk",n:"Walking",cls:"p",col:"var(--p)",steps:[
+  {id:"bw1",pose:"stand",t:"Standing while holding on",u:[6.6,8.4],r:[4.8,11.4],note:"Pulling up to stand alone usually follows, between 9 and 12 months.",ask:"not pulling to stand by 12 months."},
+  {id:"bw2",pose:"bounce",t:"Cruising and walking holding on",u:[8.2,10],r:[5.9,13.7],note:"Side-stepping along furniture or walking with your hands.",ask:"not moving about by 12 months."},
+  {id:"bw3",pose:"walk",t:"Walking alone",u:[11,13],r:[8.2,17.6],note:"Pregnancy Birth and Baby: usually between 10 and 18 months.",ask:"not walking alone by 18 months."}]},
+ {k:"talk",n:"Talking",cls:"c",col:"var(--c)",steps:[
+  {id:"bt1",pose:"babble",t:"Babbling ('bababa', 'mamama')",u:[6,9],r:[4,12],note:"Repeated sounds like 'bababa'. Some babies start at 4 to 6 months.",ask:"not babbling or using gestures by 12 months."},
+  {id:"bt2",pose:"word",t:"First words",u:[10,12],r:[10,18],note:"A word with meaning, like 'mama' for a parent.",ask:"no single words by 18 months."},
+  {id:"bt3",pose:"words",t:"Two words together",u:[18,24],r:[18,24],note:"Short phrases like 'more milk' or 'daddy gone'.",ask:"not putting 2 words together by 2 years."}]}];
+const BIG_MAX=24;
 const CHECKS=[["c1","1–4 weeks"],["c2","6–8 weeks"],["c3","4 months (some states)"],["c4","6 months"],["c5","12 months"]];
 const $=id=>document.getElementById(id),app=$("app");
 // Shared state (mirrors the db collections of the same names)
@@ -375,10 +406,10 @@ $("dlg").onclose=()=>{if($("dlg").returnValue!=="ok")return;S.settings.baby={bor
 
 // ---- header ----
 function header(){
-  $("seg").innerHTML=BR.map((b,i)=>`<button data-b="${i}" aria-pressed="${ui.view!=="guide"&&i===ui.br}">${b.n.replace(" months"," mo")}</button>`).join("");
+  $("seg").innerHTML=BR.map((b,i)=>`<button data-b="${i}" aria-pressed="${ui.view!=="guide"&&ui.view!=="big"&&i===ui.br}">${b.n.replace(" months"," mo")}</button>`).join("");
   $("seg").querySelectorAll("button").forEach(b=>b.onclick=()=>{ui.br=+b.dataset.b;ui.view="pick";render()});
   const n=nowWk();$("bornBtn").textContent=n?"Week "+n+" now":(baby().born?"Birth date":"Set birth date");$("bornBtn").classList.toggle("on",!!n);
-  $("guideBtn").classList.toggle("on",ui.view==="guide");
+  $("guideBtn").classList.toggle("on",ui.view==="guide");$("bigBtn").classList.toggle("on",ui.view==="big");
   $("bar").hidden=ui.view!=="week";
 }
 // ---- pick a week ----
@@ -422,6 +453,29 @@ app.addEventListener("change",e=>{const el=e.target,id=el.dataset.m||el.dataset.
   S.milestones[id]=m;save("milestones",id,m);render()});
 let nt;
 app.addEventListener("input",e=>{if(e.target.id!=="wNote")return;const id="w"+pad(ui.wk),d=Object.assign({},wkDoc(ui.wk));d.note=e.target.value;S.weeks[id]=d;$("wMsg").textContent="Saving…";clearTimeout(nt);nt=setTimeout(()=>{save("weeks",id,d);$("wMsg").textContent="Saved"},800)});
+// ---- big milestones ----
+const mo=x=>{const r=Math.round(x*10)/10;return (r%1?r.toFixed(1):String(r))};
+const span=a=>a[0]===a[1]?mo(a[0])+" months":mo(a[0])+" to "+mo(a[1])+" months";
+function big(){
+  const a=babyAge(baby().born,baby().early),am=a&&a.d>=0?a.d/30.4375:null;
+  const pct=x=>Math.max(0,Math.min(100,x/BIG_MAX*100)).toFixed(1)+"%";
+  const bar=(s,col)=>`<div class="tl" aria-hidden="true"><i class="r" style="left:${pct(s.r[0])};width:calc(${pct(s.r[1])} - ${pct(s.r[0])});background:${col}"></i><i style="left:${pct(s.u[0])};width:calc(${pct(s.u[1])} - ${pct(s.u[0])});background:${col}"></i>${am!=null&&am<=BIG_MAX?`<i class="now" style="left:${pct(am)}"></i>`:""}</div><div class="tlx" aria-hidden="true"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 mo</span></div>`;
+  app.innerHTML=`<div class="big"><h2>Big milestones</h2><p class="lead">When the big ones usually happen, step by step. Every baby has their own timing. ${am!=null?`Your baby is about ${mo(Math.floor(am*10)/10)} months${baby().early?" (corrected age)":""}; the yellow line shows today.`:"Set the birth date to see where your baby is on each bar."}</p>
+  <p class="lead" style="font-size:14px">Solid bar: when most babies do it. Faded bar: the full normal range.</p>
+  ${BIG.map(g=>`<h3 class="sec ${g.cls}">${g.n}</h3><div class="mrow">${g.steps.map((s,i)=>{const d=S.milestones[s.id]||{};return `<div class="m${d.done?" seen":""}"><div class="d">${art(s.pose)}</div><span class="st">Step ${i+1} of 3</span><p>${esc(s.t)}</p>
+   <div class="ages">Most babies: <b>${span(s.u)}</b><br>Normal range: ${span(s.r)}</div>${bar(s,g.col)}
+   <div class="ages">${esc(s.note)}</div><div class="ask">Talk to your GP or nurse if: ${esc(s.ask)}</div>
+   <div class="seenrow"><label><input type="checkbox" data-m="${s.id}" ${d.done?"checked":""}>Seen it</label>${d.done?`<input type="date" data-md="${s.id}" aria-label="Date seen">`:""}</div></div>`}).join("")}</div>`).join("")}
+  <details><summary>Where these ages come from</summary><ul>
+   <li>Walking: <a href="https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones">WHO motor development milestones</a> (most babies = middle half; normal range = 1st to 99th percentile). Talking: most babies = the usual ages given; normal range runs to when to seek advice</li>
+   <li><a href="https://www.pregnancybirthbaby.org.au/babies/growth-and-development/learning-to-walk">Pregnancy Birth and Baby: learning to walk</a></li>
+   <li>Talking: <a href="https://raisingchildren.net.au/babies/development/language-development/language-development-0-8">Raising Children Network: language development 0 to 8</a></li>
+   <li><a href="https://raisingchildren.net.au/toddlers/development/language-development/language-delay">Raising Children Network: language delay</a></li>
+   <li><a href="https://www.healthdirect.gov.au/language-development">healthdirect: speech development</a></li>
+   <li><a href="https://www.cdc.gov/act-early/milestones/index.html">CDC milestone checklists</a></li></ul></details></div>`;
+  app.querySelectorAll("[data-md]").forEach(el=>{el.value=(S.milestones[el.dataset.md]||{}).date||""});
+}
+$("bigBtn").onclick=()=>{ui.view=ui.view==="big"?(ui.wk?"week":"pick"):"big";render();scrollTo(0,0)};
 // ---- guide and log ----
 function guide(){
   app.innerHTML=`<h2 style="font-size:30px;margin-bottom:14px">Guide and log</h2>
@@ -452,7 +506,7 @@ $("guideBtn").onclick=()=>{ui.view=ui.view==="guide"?(ui.wk?"week":"pick"):"guid
 function render(){
   header();
   const ae=document.activeElement;if(ae&&ae.id==="wNote"&&ui.view==="week"&&ui.tab==="notes"){$("lbl").textContent="Week "+ui.wk;return}
-  if(ui.view==="guide"){if(!(ae&&ae.closest&&ae.closest("#chk")))guide()}else if(ui.view==="week")week();else pick();
+  if(ui.view==="guide"){if(!(ae&&ae.closest&&ae.closest("#chk")))guide()}else if(ui.view==="big")big();else if(ui.view==="week")week();else pick();
 }
 $("pv").onclick=()=>{const t=ui.tab;openWeek(ui.wk-1);ui.tab=t;render()};$("nx").onclick=()=>{const t=ui.tab;openWeek(ui.wk+1);ui.tab=t;render()};
 $("allW").onclick=()=>{ui.view="pick";render()};

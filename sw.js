@@ -1,24 +1,27 @@
 /* Offline service worker for Baby's First Year.
    To push an update to everyone's phone: change VERSION, then upload this file again. */
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = "baby-year-" + VERSION;
 
+// CORE must all exist or the install fails (and the app stops working offline).
 const CORE = [
   "./",
   "./index.html",
-  "./manifest.webmanifest",
-  "./lib/fonts.css",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./icons/apple-touch-icon.png"
+  "./manifest.webmanifest"
 ];
-const OPTIONAL = ["./lib/Nunito-VariableFont_wght.ttf", "./lib/Baloo2-VariableFont_wght.ttf"];
+// Cached if present. Both folder layouts are listed so a missing file never breaks the install.
+const OPTIONAL = [
+  "./lib/fonts.css", "./fonts.css",
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
+  "./lib/icons/icon-192.png", "./lib/icons/icon-512.png", "./lib/icons/apple-touch-icon.png",
+  "./lib/Nunito-VariableFont_wght.ttf", "./lib/Baloo2-VariableFont_wght.ttf"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(CORE);
-    // The local font is optional: cache it if it was uploaded.
+    // Optional files: cache each one that exists.
     await Promise.all(OPTIONAL.map((u) => cache.add(u).catch(() => {})));
     self.skipWaiting();
   })());
